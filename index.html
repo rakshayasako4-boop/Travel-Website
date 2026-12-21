@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DreamScape – Explore the World</title>
+<meta name="description" content="DreamScape helps you discover beautiful destinations and affordable travel packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   DREAMSCAPE – Explore the World
+   Static HTML + CSS only. No JavaScript.
+   ========================================================= */
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+:root{
+  --primary:#A855F7;
+  --dark:#581C87;
+  --light:#F3E8FF;
+  --pink:#FCE7F3;
+  --white:#FFFFFF;
+  --bg:#FAF7FF;
+  --text:#3b2358;
+  --muted:#7b6a95;
+  --grad:linear-gradient(135deg,#A855F7 0%,#7C3AED 55%,#581C87 100%);
+  --grad-soft:linear-gradient(135deg,#F3E8FF 0%,#FCE7F3 100%);
+  --grad-pink:linear-gradient(135deg,#F472B6 0%,#A855F7 100%);
+  --radius:24px;
+  --shadow:0 10px 30px rgba(88,28,135,.10);
+  --shadow-lg:0 20px 45px rgba(88,28,135,.20);
+  --head:'Fredoka',sans-serif;
+  --body:'Poppins',sans-serif;
+}
+
+/* ---------- 2. RESET & BASE ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.2;color:var(--dark)}
+.container{width:min(1200px,92%);margin-inline:auto}
+section{padding:90px 0;position:relative}
+
+/* ---------- 3. REUSABLE COMPONENTS ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:var(--body);font-weight:600;font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:.3s ease}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 22px rgba(168,85,247,.45)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(168,85,247,.6)}
+.btn-outline{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.7);backdrop-filter:blur(8px)}
+.btn-outline:hover{background:#fff;color:var(--dark);transform:translateY(-3px)}
+.btn-ghost{background:var(--light);color:var(--dark)}
+.btn-ghost:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+.btn-sm{padding:10px 18px;font-size:.85rem}
+
+.section-head{text-align:center;max-width:680px;margin:0 auto 55px}
+.eyebrow{display:inline-block;background:var(--light);color:var(--dark);padding:6px 18px;border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.5px;margin-bottom:14px}
+.section-head h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:12px}
+.section-head p{color:var(--muted)}
+
+/* Wavy section dividers */
+.divider{position:absolute;left:0;width:100%;height:60px;line-height:0;pointer-events:none}
+.divider svg{width:100%;height:100%}
+.divider.top{top:-1px}
+.divider.bottom{bottom:-1px;transform:rotate(180deg)}
+
+/* ---------- 4. NAVIGATION (sticky + CSS-only mobile menu) ---------- */
+.navbar{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(168,85,247,.15);box-shadow:0 4px 20px rgba(88,28,135,.06)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-size:1.6rem;font-weight:700;color:var(--dark)}
+.logo-icon{width:42px;height:42px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-size:1.3rem;box-shadow:0 6px 14px rgba(168,85,247,.4);transform:rotate(-8deg);transition:.3s}
+.logo:hover .logo-icon{transform:rotate(8deg) scale(1.08)}
+.logo span.accent{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{padding:8px 15px;border-radius:999px;font-weight:500;font-size:.92rem;color:var(--text);transition:.25s}
+.nav-links a:hover{background:var(--light);color:var(--dark)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-login{padding:10px 22px;border-radius:999px;border:2px solid var(--primary);color:var(--primary);font-weight:600;font-size:.9rem;transition:.25s}
+.nav-login:hover{background:var(--primary);color:#fff}
+.nav-toggle,.nav-burger{display:none}
+
+/* ---------- 5. HERO ---------- */
+.hero{min-height:92vh;display:flex;align-items:center;padding:100px 0 130px;color:#fff;
+  background:
+   linear-gradient(120deg,rgba(88,28,135,.88) 0%,rgba(168,85,247,.65) 55%,rgba(244,114,182,.45) 100%),
+   url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat,
+   var(--grad);
+  overflow:hidden}
+.hero-content{max-width:680px;position:relative;z-index:2}
+.hero-tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);padding:8px 18px;border-radius:999px;font-size:.88rem;margin-bottom:22px}
+.hero h1{color:#fff;font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:20px;text-shadow:0 4px 20px rgba(0,0,0,.2)}
+.hero p{font-size:1.12rem;color:rgba(255,255,255,.92);margin-bottom:34px;max-width:560px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:40px}
+.hero .btn-primary{background:#fff;color:var(--dark);box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.hero .btn-primary:hover{background:var(--pink)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:30px}
+.hero-stats strong{display:block;font-family:var(--head);font-size:1.7rem}
+.hero-stats span{font-size:.85rem;opacity:.85}
+
+/* Floating discount badge */
+.hero-badge{position:absolute;right:8%;top:20%;width:150px;height:150px;border-radius:50%;background:var(--grad-pink);display:grid;place-items:center;text-align:center;color:#fff;font-family:var(--head);border:4px dashed rgba(255,255,255,.7);box-shadow:var(--shadow-lg);animation:float 4s ease-in-out infinite,spin-slow 0s;z-index:2;transform:rotate(12deg)}
+.hero-badge small{display:block;font-size:.8rem;font-weight:500}
+.hero-badge b{font-size:1.9rem;line-height:1}
+/* Decorative travel elements */
+.deco{position:absolute;font-size:2.4rem;opacity:.9;z-index:1;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.2))}
+.deco.d1{top:16%;left:48%}
+.deco.d2{bottom:24%;right:12%;animation-delay:1s;font-size:3rem}
+.deco.d3{top:58%;left:52%;animation-delay:2s}
+.deco.d4{top:12%;right:30%;animation-delay:.5s;font-size:2rem}
+.deco.d5{bottom:20%;left:4%;animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-16px) rotate(var(--r,0deg))}}
+
+/* ---------- 6. SEARCH PANEL (visual only) ---------- */
+.search-wrap{margin-top:-80px;position:relative;z-index:5;padding:0}
+.search-card{background:rgba(255,255,255,.85);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:32px;padding:34px;box-shadow:var(--shadow-lg)}
+.search-card h2{font-size:1.5rem;margin-bottom:20px}
+.search-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.82rem;font-weight:600;color:var(--dark)}
+.field input,.field select,.field textarea{width:100%;padding:13px 16px;border-radius:16px;border:2px solid var(--light);background:#fff;font-family:var(--body);font-size:.92rem;color:var(--text);transition:.25s;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(168,85,247,.15)}
+.search-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips span.lbl{font-size:.85rem;font-weight:600;color:var(--dark)}
+.chip{padding:7px 16px;border-radius:999px;background:var(--light);color:var(--dark);font-size:.82rem;font-weight:500;transition:.25s}
+.chip:hover,.chip.active{background:var(--primary);color:#fff;transform:translateY(-2px)}
+
+/* ---------- 7. DESTINATION CARDS ---------- */
+.dest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:30px}
+.card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.35s ease;display:flex;flex-direction:column;position:relative}
+.card:hover{transform:translateY(-10px);box-shadow:var(--shadow-lg)}
+.card-img{position:relative;height:215px;overflow:hidden;background:var(--grad-soft)}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.card:hover .card-img img{transform:scale(1.12)}
+.ribbon{position:absolute;top:16px;left:-34px;background:var(--grad-pink);color:#fff;font-size:.75rem;font-weight:700;padding:5px 40px;transform:rotate(-45deg);box-shadow:0 4px 10px rgba(0,0,0,.2);z-index:2;font-family:var(--head)}
+.wish{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:1.1rem;color:#ec4899;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:.3s;z-index:2}
+.wish:hover{transform:scale(1.2);background:#fff}
+.pop-badge{position:absolute;bottom:14px;left:14px;background:rgba(88,28,135,.85);backdrop-filter:blur(6px);color:#fff;font-size:.74rem;padding:4px 12px;border-radius:999px;font-weight:500;z-index:2}
+.limited{position:absolute;bottom:14px;right:14px;background:#fff;color:#be185d;font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:999px;z-index:2;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(236,72,153,.5)}50%{box-shadow:0 0 0 8px rgba(236,72,153,0)}}
+.card-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card-top h3{font-size:1.35rem}
+.country{font-size:.85rem;color:var(--muted)}
+.rating{background:var(--pink);color:#be185d;font-weight:600;font-size:.82rem;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.card-body p.desc{font-size:.88rem;color:var(--muted)}
+.duration{font-size:.83rem;color:var(--dark);font-weight:500;background:var(--light);display:inline-block;padding:4px 12px;border-radius:999px;align-self:flex-start}
+.price-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.old-price{text-decoration:line-through;color:#a89bbd;font-size:.92rem}
+.disc-badge{background:linear-gradient(135deg,#F472B6,#A855F7);color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.new-price{font-family:var(--head);font-size:1.8rem;font-weight:700;color:var(--dark);line-height:1}
+.new-price small{font-family:var(--body);font-size:.72rem;font-weight:400;color:var(--muted)}
+.card-btns{display:flex;gap:10px;margin-top:auto;padding-top:12px}
+.card-btns .btn{flex:1}
+
+/* ---------- 8. CATEGORIES ---------- */
+.categories{background:var(--grad-soft)}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.cat-card{position:relative;height:290px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--grad);transition:.35s}
+.cat-card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:var(--shadow-lg)}
+.cat-card img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.cat-card:hover img{transform:scale(1.1)}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(88,28,135,.92) 5%,rgba(88,28,135,.15) 70%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;color:#fff}
+.cat-overlay h3{color:#fff;font-size:1.45rem;margin-bottom:4px}
+.cat-overlay p{font-size:.88rem;opacity:.92}
+
+/* ---------- 9. OFFERS ---------- */
+.offers-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:26px}
+.offer{border-radius:var(--radius);padding:34px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:.35s;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:230px;grid-column:span 2}
+.offer:hover{transform:translateY(-8px) scale(1.01);box-shadow:var(--shadow-lg)}
+.offer.big{grid-column:span 3;min-height:260px}
+.offer::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.12);right:-50px;bottom:-60px}
+.offer::before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.1);left:-25px;top:-25px}
+.offer h3{color:#fff;font-size:1.55rem;position:relative;z-index:1}
+.offer p{font-size:.92rem;opacity:.95;position:relative;z-index:1;max-width:380px}
+.offer .emoji{font-size:2.6rem;position:relative;z-index:1}
+.offer .o-badge{align-self:flex-start;background:#fff;color:var(--dark);font-family:var(--head);font-weight:700;padding:6px 18px;border-radius:999px;font-size:1rem;position:relative;z-index:1;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.offer .btn{align-self:flex-start;position:relative;z-index:1;background:rgba(255,255,255,.2);color:#fff;border-color:#fff;margin-top:6px}
+.offer .btn:hover{background:#fff;color:var(--dark)}
+.o1{background:linear-gradient(135deg,#F59E0B 0%,#F472B6 55%,#A855F7 100%)}
+.o2{background:linear-gradient(135deg,#EC4899 0%,#A855F7 100%)}
+.o3{background:linear-gradient(135deg,#8B5CF6 0%,#581C87 100%)}
+.o4{background:linear-gradient(135deg,#A855F7 0%,#EC4899 100%)}
+.o5{background:linear-gradient(135deg,#C084FC 0%,#F472B6 100%)}
+
+/* ---------- 10. WHY CHOOSE US ---------- */
+.why{background:linear-gradient(180deg,var(--bg),var(--light))}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:26px}
+.why-card{background:rgba(255,255,255,.75);backdrop-filter:blur(12px);border:1px solid #fff;border-radius:var(--radius);padding:34px 28px;box-shadow:var(--shadow);transition:.35s;text-align:center}
+.why-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);background:#fff}
+.why-icon{width:78px;height:78px;margin:0 auto 18px;border-radius:26px;background:var(--grad-soft);display:grid;place-items:center;font-size:2.2rem;transition:.4s;transform:rotate(-6deg)}
+.why-card:hover .why-icon{background:var(--grad);transform:rotate(6deg) scale(1.1)}
+.why-card h3{font-size:1.25rem;margin-bottom:8px}
+.why-card p{font-size:.9rem;color:var(--muted)}
+
+/* ---------- 11. TESTIMONIALS ---------- */
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:26px}
+.review{background:#fff;border-radius:28px;padding:30px 26px;box-shadow:var(--shadow);position:relative;transition:.35s;border:1px solid var(--light)}
+.review:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.review::before{content:"“";position:absolute;top:6px;right:22px;font-family:var(--head);font-size:5rem;color:var(--light);line-height:1}
+.stars{color:#F59E0B;letter-spacing:2px;margin-bottom:10px;font-size:1rem}
+.review p{font-size:.92rem;color:var(--muted);margin-bottom:20px;position:relative}
+.reviewer{display:flex;align-items:center;gap:14px}
+.reviewer img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--primary);background:var(--light)}
+.reviewer h4{font-size:1.05rem}
+.reviewer small{color:var(--primary);font-weight:500}
+
+/* ---------- 12. GALLERY ---------- */
+.gallery{background:var(--grad-soft)}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:18px}
+.gal-item{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:var(--grad)}
+.gal-item.wide{grid-column:span 2}
+.gal-item.tall{grid-row:span 2}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.gal-item:hover img{transform:scale(1.14) rotate(1deg)}
+.gal-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;color:#fff;font-family:var(--head);font-size:1.1rem;background:linear-gradient(to top,rgba(88,28,135,.85),transparent);transform:translateY(100%);transition:.4s}
+.gal-item:hover figcaption{transform:translateY(0)}
+
+/* ---------- 13. NEWSLETTER ---------- */
+.newsletter{padding:70px 0}
+.news-box{background:var(--grad);border-radius:40px;padding:60px 40px;text-align:center;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+.news-box::before,.news-box::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.1)}
+.news-box::before{width:260px;height:260px;left:-80px;top:-100px}
+.news-box::after{width:200px;height:200px;right:-60px;bottom:-80px}
+.news-box h2{color:#fff;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:12px;position:relative}
+.news-box p{max-width:560px;margin:0 auto 28px;opacity:.92;position:relative}
+.news-form{display:flex;max-width:540px;margin:0 auto;background:#fff;border-radius:999px;padding:6px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.news-form input{flex:1;border:none;outline:none;padding:12px 22px;border-radius:999px;font-family:var(--body);font-size:.95rem;min-width:0;color:var(--text)}
+.news-form .btn{padding:12px 28px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- 14. ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-imgs{position:relative;padding:0 0 40px 0}
+.about-imgs .main{border-radius:36px 100px 36px 36px;box-shadow:var(--shadow-lg);width:100%;height:420px;object-fit:cover;background:var(--grad-soft)}
+.about-imgs .small{position:absolute;right:-16px;bottom:0;width:48%;height:180px;object-fit:cover;border-radius:28px;border:6px solid var(--bg);box-shadow:var(--shadow-lg);background:var(--grad-soft)}
+.exp-badge{position:absolute;left:-14px;top:30px;background:#fff;border-radius:22px;padding:14px 20px;box-shadow:var(--shadow-lg);text-align:center;animation:float 4s ease-in-out infinite}
+.exp-badge strong{display:block;font-family:var(--head);font-size:1.8rem;color:var(--primary);line-height:1}
+.exp-badge span{font-size:.78rem;color:var(--muted)}
+.about-text h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:16px}
+.about-text p{color:var(--muted);margin-bottom:16px}
+.about-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 28px}
+.about-list li{background:#fff;padding:12px 16px;border-radius:16px;font-size:.9rem;font-weight:500;box-shadow:0 4px 12px rgba(88,28,135,.07)}
+
+/* ---------- 15. CONTACT ---------- */
+.contact{background:linear-gradient(180deg,var(--light),var(--bg))}
+.contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:34px}
+.contact-info{background:var(--grad);color:#fff;border-radius:32px;padding:40px 34px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.contact-info::after{content:"✈️";position:absolute;right:-10px;bottom:-20px;font-size:7rem;opacity:.15;transform:rotate(-15deg)}
+.contact-info h3{color:#fff;font-size:1.6rem;margin-bottom:8px}
+.contact-info>p{opacity:.9;margin-bottom:26px;font-size:.92rem}
+.info-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px}
+.info-item .ic{width:48px;height:48px;border-radius:16px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:1.3rem;flex-shrink:0;backdrop-filter:blur(6px)}
+.info-item strong{display:block;font-family:var(--head);font-size:1.05rem}
+.info-item span{font-size:.9rem;opacity:.92}
+.socials{display:flex;gap:12px;margin-top:10px;position:relative;z-index:1}
+.socials a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:700;font-size:.95rem;transition:.3s}
+.socials a:hover{background:#fff;color:var(--dark);transform:translateY(-4px)}
+.contact-form{background:#fff;border-radius:32px;padding:40px 34px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.contact-form .full{grid-column:1/-1}
+.contact-form textarea{min-height:140px;resize:vertical}
+.contact-form .btn{justify-self:start}
+
+/* ---------- 16. FOOTER ---------- */
+footer{background:linear-gradient(180deg,#3b0f63,#2a0a47);color:#e9d5ff;padding:80px 0 0;position:relative}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:50px}
+footer .logo{color:#fff;margin-bottom:16px}
+footer p.brand{font-size:.9rem;opacity:.85;margin-bottom:20px;max-width:320px}
+footer h4{color:#fff;font-size:1.15rem;margin-bottom:18px}
+footer li{margin-bottom:10px;font-size:.9rem}
+footer li a{opacity:.85;transition:.25s;display:inline-block}
+footer li a:hover{opacity:1;color:#fff;transform:translateX(5px)}
+footer .socials a{background:rgba(255,255,255,.1)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding:22px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.85rem}
+.foot-bottom nav{display:flex;gap:22px;flex-wrap:wrap}
+.foot-bottom a:hover{color:#fff}
+
+/* ---------- 17. BACK TO TOP (visual) ---------- */
+.to-top{position:fixed;right:22px;bottom:24px;width:52px;height:52px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.3rem;box-shadow:0 10px 25px rgba(168,85,247,.55);z-index:999;transition:.3s;animation:float 3s ease-in-out infinite}
+.to-top:hover{transform:scale(1.15)}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:1100px){
+  .search-grid{grid-template-columns:repeat(2,1fr)}
+  .gal-grid{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero-badge{right:4%;width:120px;height:120px}
+  .hero-badge b{font-size:1.5rem}
+}
+@media (max-width:900px){
+  /* CSS-only mobile menu using hidden checkbox */
+  .nav-burger{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--light);cursor:pointer;font-size:1.4rem;order:3}
+  .nav-links{position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);padding:0 4%;max-height:0;overflow:hidden;transition:max-height .45s ease,padding .45s ease;box-shadow:0 20px 30px rgba(88,28,135,.12);border-radius:0 0 28px 28px}
+  .nav-links a{padding:13px 18px;border-radius:14px}
+  .nav-toggle:checked ~ .nav-links{max-height:420px;padding:14px 4% 22px}
+  .nav-actions .btn{display:none}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .about-imgs{max-width:560px;margin-inline:auto}
+  .offers-grid{grid-template-columns:repeat(2,1fr)}
+  .offer,.offer.big{grid-column:span 1}
+  .offer.big{grid-column:span 2}
+  .hero-badge,.deco.d1,.deco.d3{display:none}
+}
+@media (max-width:640px){
+  section{padding:65px 0}
+  .search-card{padding:24px 18px;border-radius:26px}
+  .search-grid{grid-template-columns:1fr}
+  .hero{padding:70px 0 120px;min-height:auto}
+  .hero-btns .btn{flex:1 1 100%}
+  .offers-grid{grid-template-columns:1fr}
+  .offer,.offer.big{grid-column:span 1}
+  .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+  .gal-item.wide{grid-column:span 2}
+  .about-list,.contact-form{grid-template-columns:1fr}
+  .contact-form{padding:30px 22px}
+  .foot-grid{grid-template-columns:1fr}
+  .news-box{padding:44px 22px;border-radius:30px}
+  .news-form{flex-direction:column;border-radius:26px;gap:6px}
+  .news-form .btn{width:100%}
+  .nav-login{padding:8px 16px}
+  .logo{font-size:1.35rem}
+  .foot-bottom{flex-direction:column;text-align:center;align-items:center}
+}
+@media (max-width:380px){
+  .nav-login{display:none}
+  .gal-grid{grid-template-columns:1fr}
+  .gal-item.wide{grid-column:span 1}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="top">
+
+<!-- =====================================================
+     NAVIGATION
+     ===================================================== -->
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="#top" class="logo" aria-label="DreamScape home">
+      <span class="logo-icon" aria-hidden="true">✈️</span>
+      <span>Dream<span class="accent">Scape</span></span>
+    </a>
+
+    <!-- Hidden checkbox powers the CSS-only mobile menu -->
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#top">Home</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#popular">Popular Places</a>
+      <a href="#offers">Special Offers</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#contact" class="nav-login">👤 Login</a>
+      <a href="#popular" class="btn btn-primary btn-sm">Explore Now 🌍</a>
+    </div>
+    <label for="nav-toggle" class="nav-burger" aria-hidden="true">☰</label>
+  </div>
+</header>
+
+<main>
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+<section class="hero" id="home">
+  <span class="deco d1" aria-hidden="true">☁️</span>
+  <span class="deco d2" aria-hidden="true">🌴</span>
+  <span class="deco d3" aria-hidden="true">🧳</span>
+  <span class="deco d4" aria-hidden="true">🛩️</span>
+  <span class="deco d5" aria-hidden="true">🐚</span>
+
+  <div class="hero-badge" aria-label="Up to 50 percent off">
+    <div><small>Up to</small><b>50%</b><small>OFF 🎁</small></div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-tag">🌸 #1 Dreamy Travel Platform</span>
+      <h1>Discover Your Next Dream Destination ✈️</h1>
+      <p>Explore beautiful places, experience unforgettable adventures, and make memories without breaking your budget.</p>
+      <div class="hero-btns">
+        <a href="#popular" class="btn btn-primary">🗺️ Explore Destinations</a>
+        <a href="#offers" class="btn btn-outline">🎀 View Special Offers</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>120+</strong><span>Destinations</span></div>
+        <div><strong>50K+</strong><span>Happy Travelers</span></div>
+        <div><strong>4.9 ★</strong><span>Average Rating</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider bottom" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#FAF7FF" d="M0,0 C240,60 480,60 720,30 C960,0 1200,0 1440,40 L1440,0 Z" transform="rotate(180 720 30)"/></svg>
+  </div>
+</section>
+
+<!-- =====================================================
+     SEARCH & FILTER (visual only – no functionality)
+     ===================================================== -->
+<section class="search-wrap" id="destinations" style="padding-bottom:0">
+  <div class="container">
+    <form class="search-card" aria-label="Destination search interface (visual only)" onsubmit="return false">
+      <h2>🔍 Find Your Perfect Escape</h2>
+      <div class="search-grid">
+        <div class="field">
+          <label for="s-dest">Search Destination</label>
+          <input id="s-dest" type="text" placeholder="e.g. Bali, Paris, Manali…">
+        </div>
+        <div class="field">
+          <label for="s-country">Select Country</label>
+          <select id="s-country">
+            <option>All Countries</option><option>India</option><option>Indonesia</option><option>France</option>
+            <option>Greece</option><option>Japan</option><option>Thailand</option><option>Italy</option><option>UAE</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-cat">Travel Category</label>
+          <select id="s-cat">
+            <option>All Categories</option><option>🏖️ Beach</option><option>🏔️ Mountain</option><option>🏙️ City</option>
+            <option>💕 Romantic</option><option>🏕️ Nature &amp; Camping</option><option>🛕 Cultural</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-sort">Sort by Price</label>
+          <select id="s-sort">
+            <option>Recommended</option><option>Low to High</option><option>High to Low</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-min">Minimum Budget (₹)</label>
+          <input id="s-min" type="text" placeholder="₹ 10,000">
+        </div>
+        <div class="field">
+          <label for="s-max">Maximum Budget (₹)</label>
+          <input id="s-max" type="text" placeholder="₹ 1,50,000">
+        </div>
+        <div class="field">
+          <label for="s-pop">Popular Destinations</label>
+          <select id="s-pop">
+            <option>All Destinations</option><option>⭐ Top Rated</option><option>🔥 Trending Now</option><option>🎁 Best Deals</option>
+          </select>
+        </div>
+        <div class="field" style="justify-content:flex-end">
+          <button type="button" class="btn btn-primary" style="height:50px">Search Trips 🔎</button>
+        </div>
+      </div>
+      <div class="search-bottom">
+        <div class="chips">
+          <span class="lbl">Popular:</span>
+          <a href="#popular" class="chip active">🔥 Trending</a>
+          <a href="#popular" class="chip">🏖️ Beaches</a>
+          <a href="#popular" class="chip">🏔️ Hills</a>
+          <a href="#popular" class="chip">💕 Honeymoon</a>
+          <a href="#popular" class="chip">🌏 International</a>
+        </div>
+        <small style="color:var(--muted)">✨ Preview interface – filters are for display only</small>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- =====================================================
+     POPULAR DESTINATIONS (12 cards)
+     ===================================================== -->
+<section id="popular">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">🌟 Popular Places</span>
+      <h2>Dreamy Destinations Await</h2>
+      <p>Handpicked getaways with irresistible prices. Pack your bags — your next story starts here!</p>
+    </div>
+
+    <div class="dest-grid">
+
+      <!-- 1. Bali -->
+      <article class="card">
+        <div class="card-img">
+          <span class="ribbon">25% OFF</span>
+          <a href="#popular" class="wish" aria-label="Add Bali to wishlist">♥</a>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Temple and rice terraces in Bali">
+          <span class="pop-badge">🔥 Most Popular</span>
+          <span class="limited">⏰ Limited Time Offer</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><div><h3>Bali</h3><span class="country">📍 Indonesia</span></div><span class="rating">★ 4.9</span></div>
+          <p class="desc">Lush rice terraces, sacred temples and golden beaches in the Island of Gods.</p>
+          <span class="duration">🗓️ 5 Nights / 6 Days</span>
+          <div class="price-row"><span class="old-price">₹45,000</span><span class="disc-badge">25% OFF</span></div>
+          <div class="new-price">₹33,750 <small>/ person</small></div>
+          <div class="card-btns"><a href="#contact" class="btn btn-ghost btn-sm">View Details</a><a href="#contact" class="btn btn-primary btn-sm">Book Now</a></div>
+        </div>
+      </article>
+
+      <!-- 2. Paris -->
+      <article class="card">
+        <div class="card-img">
+          <span class="ribbon">20% OFF</span>
+          <a href="#popular" class="wish" aria-label="Add Paris to wishlist">♥</a>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" alt="Eiffel Tower in Paris">
+          <span class="pop-badge">💕 Romantic Pick</span>
+          <span class="limited">⏰ Limited Time Offer</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><div><h3>Paris</h3><span class="country">📍 France</span></div><span class="rating">★ 4.8</span></div>
+          <p class="desc">Charming cafés, art-filled streets and the sparkle of the Eiffel Tower at night.</p>
+          <span class="duration">🗓️ 6 Nights / 7 Days</span>
+          <div class="price-row"><span class="old-price">₹85,000</span><span class="disc-badge">20% OFF</span></div>
+          <div class="new-price">₹68,000 <small>/ person</small></div>
+          <div class="card-btns"><a href="#contact" class="btn btn-ghost btn-sm">View Details</a><a href="#contact" class="btn btn-primary btn-sm">Book Now</a></div>
+        </div>
+      </article>
+
+      <!-- 3. Santorini -->
+      <article class="card">
+        <div class="card-img">
+          <span class="ribbon">15% OFF</span>
+          <a href="#popular" class="wish" aria-label="Add Santorini to wishlist">♥</a>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=80" alt="White buildings of Santorini overlooking the sea">
+          <span class="pop-badge">🌅 Sunset Favorite</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><div><h3>Santorini</h3><span class="country">📍 Greece</span></div><span class="rating">★ 4.9</span></div>
+          <p class="desc">Whitewashed villages, blue domes and the most dreamy sunsets over the Aegean.</p>
+          <span class="duration">🗓️ 5 Nights / 6 Days</span>
+          <div class="price-row"><span class="old-price">₹95,000</span><span class="disc-badge">15% OFF</span></div>
+          <div class="new-price">₹80,750 <small>/ person</small></div>
+          <div class="card-btns"><a href="#contact" class="btn btn-ghost btn-sm">View Details</a><a href="#contact" class="btn btn-primary btn-sm">Book Now</a></div>
+        </div>
+      </article>
+
+      <!-- 4. Switzerland -->
+      <article class="card">
+        <div class="card-img">
+          <span class="ribbon">20% OFF</span>
+          <a href="#popular" class="wish" aria-label="Add Switzerland to wishlist">♥</a>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=800&q=80" alt="Snowy Swiss Alps and lake">
+          <span class="pop-badge">🏔️ Alpine Escape</span>
+          <span class="limited">⏰ Limited Time Offer</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><div><h3>Switzerland</h3><span class="country">📍 Europe</span></div><span class="rating">★ 4.8</span></div>
+          <p class="desc">Snow-capped Alps, scenic train rides and storybook lakeside towns.</p>
+          <span class="duration">🗓️ 7 Nights / 8 Days</span>
+          <div class="price-row"><span class="old-price">₹1,20,000</span><span class="disc-badge">20% OFF</span></div>
+          <div class="new-price">₹96,000 <small>/ person</small></div>
+          <div class="card-btns"><a href="#contact" class="btn btn-ghost btn-sm">View Details</a><a href="#contact" class="btn btn-primary btn-sm">Book Now</a></div>
+        </div>
+      </article>
+
+      <!-- 5. Dubai -->
+      <article class="card">
+        <div class="card-img">
+          <span class="ribbon">20% OFF</span>
+          <a href="#popular" class="wish" aria-label="Add Dubai to wishlist">♥</a>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80" alt="Dubai skyline at dusk">
+          <span class="pop-badge">🏙️ City Glam</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><div><h3>Dubai</h3><span class="country">📍 UAE</span></div><span class="rating">★ 4.7</span></div>
+          <p class="desc">Futuristic skyline, golden desert safaris and world-class shopping.</p>
+          <span class="duration">🗓️ 4 Nights / 5 Days</span>
+          <div class="price-row"><span class="old-price">₹55,000</span><span class="disc-badge">20% OFF</span></div>
+          <div class="new-price">₹44,000 <small>/ person</small></div>
+          <div class="card-btns"><a href="#contact" class="btn btn-ghost btn-sm">View Details</a><a href="#contact" class="btn btn-primary btn-sm">Book Now</a></div>
+        </div>
+      </article>
+
+      <!-- 6. Maldives -->
+      <article class="card">
+        <div class="card-img">
+          <span class="ribbon">30% OFF</span>
+          <a href="#popular" class="wish" aria-label="Add Maldives to wishlist">♥</a>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80" alt="Overwater villas in the Maldives">
+          <span class="pop-badge">🏝️ Honeymoon Fave</span>
+          <span class="limited">⏰ Limited Time Offer</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><div><h3>Maldives</h3><span class="country">📍 Maldives</span></div><span class="rating">★ 5.0</span></div>
+          <p class="desc">Crystal-clear lagoons, overwater villas and pure tropical bliss.</p>
+          <span class="duration">🗓️ 4 Nights / 5 Days</span>
+          <div class="price-row"><span class="old-price">₹65,000</span><span class="disc-badge">30% OFF</span></div>
+          <div class="new-price">₹45,500 <small>/ person</small></div>
+          <div class="card-btns"><a href="#contact" class="btn btn-ghost btn-sm">View Details</a><a href="#contact" class="btn btn-primary btn-sm">Book Now</a></div>
+        </div>
+      </article>
+
+      <!-- 7. Tokyo -->
+      <article class="card">
+        <div class="card-img">
+          <span class="ribbon">10% OFF</span>
+          <a href="#popular" class="wish" aria-label="Add Tokyo to wishlist">♥</a>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80" alt="Neon-lit streets of Tokyo">
+          <span class="pop-badge">🌸 Culture &amp; Lights</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><div><h3>Tokyo</h3><span class="country">📍 Japan</span></div><span class="rating">★ 4.8</span></div>
+          <p class="desc">Neon nights, cherry blossoms, sushi bliss and serene temples side by side.</p>
+          <span class="duration">🗓️ 6 Nights / 7 Days</span>
+          <div class="price-row"><span class="old-price">₹90,000</span><span class="disc-badge">10% OFF</span></div>
+          <div class="new-price">₹81,000 <small>/ person</small></div>
+          <div class="card-btns"><a href="#contact" class="btn btn-ghost btn-sm">View Details</a><a href="#contact" class="btn btn-primary btn-sm">Book Now</a></div>
+        </div>
+      </article>
+
+      <!-- 8. Kashmir -->
+      <article class="card">
+        <div class="card-img">
+          <span class="ribbon">25% OFF</span>
+          <a href="#popular" class="wish" aria-label="Add Kashmir to wishlist">♥</a>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=800&q=80" alt="Shikara boats on Dal Lake in Kashmir">
+          <span class="pop-badge">❄️ Paradise on Earth</span>
+          <span class="limited">⏰ Limited Time Offer</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><div><h3>Kashmir</h3><span class="country">📍 India</span></div><span class="rating">★ 4.8</span></div>
+          <p class="desc">Shikara rides on Dal Lake, blooming valleys and snowy Himalayan views.</p>
+          <span class="duration">🗓️ 5 Nights / 6 Days</span>
+          <div class="price-row"><span class="old-price">₹30,000</span><span class="disc-badge">25% OFF</span></div>
+          <div class="new-price">₹22,500 <small>/ person</small></div>
+          <div class="card-btns"><a href="#contact" class="btn btn-ghost btn-sm">View Details</a><a href="#contact" class="btn btn-primary btn-sm">Book Now</a></div>
+        </div>
+      </article>
+
+      <!-- 9. Manali -->
+      <article class="card">
+        <div class="card-img">
+          <span class="ribbon">20% OFF</span>
+          <a href="#popular" class="wish" aria-label="Add Manali to wishlist">♥</a>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80" alt="Snow-covered mountains near Manali">
+          <span class="pop-badge">⛷️ Adventure Hub</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><div><h3>Manali</h3><span class="country">📍 India</span></div><span class="rating">★ 4.6</span></div>
+          <p class="desc">Cosy mountain cafés, snow adventures and pine-covered Himalayan trails.</p>
+          <span class="duration">🗓️ 4 Nights / 5 Days</span>
+          <div class="price-row"><span class="old-price">₹22,000</span><span class="disc-badge">20% OFF</span></div>
+          <div class="new-price">₹17,600 <small>/ person</small></div>
+          <div class="card-btns"><a href="#contact" class="btn btn-ghost btn-sm">View Details</a><a href="#contact" class="btn btn-primary btn-sm">Book Now</a></div>
+        </div>
+      </article>
+
+      <!-- 10. London -->
+      <article class="card">
+        <div class="card-img">
+          <span class="ribbon">15% OFF</span>
+          <a href="#popular" class="wish" aria-label="Add London to wishlist">♥</a>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80" alt="Tower Bridge and Thames in London">
+          <span class="pop-badge">🎡 City Classic</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><div><h3>London</h3><span class="country">📍 United Kingdom</span></div><span class="rating">★ 4.7</span></div>
+          <p class="desc">Royal landmarks, cosy pubs, world-class museums and the iconic Tower Bridge.</p>
+          <span class="duration">🗓️ 6 Nights / 7 Days</span>
+          <div class="price-row"><span class="old-price">₹1,10,000</span><span class="disc-badge">15% OFF</span></div>
+          <div class="new-price">₹93,500 <small>/ person</small></div>
+          <div class="card-btns"><a href="#contact" class="btn btn-ghost btn-sm">View Details</a><a href="#contact" class="btn btn-primary btn-sm">Book Now</a></div>
+        </div>
+      </article>
+
+      <!-- 11. Bangkok -->
+      <article class="card">
+        <div class="card-img">
+          <span class="ribbon">30% OFF</span>
+          <a href="#popular" class="wish" aria-label="Add Bangkok to wishlist">♥</a>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80" alt="Golden temple in Bangkok">
+          <span class="pop-badge">🍜 Foodie Paradise</span>
+          <span class="limited">⏰ Limited Time Offer</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><div><h3>Bangkok</h3><span class="country">📍 Thailand</span></div><span class="rating">★ 4.6</span></div>
+          <p class="desc">Golden temples, floating markets, street food heaven and buzzing nightlife.</p>
+          <span class="duration">🗓️ 4 Nights / 5 Days</span>
+          <div class="price-row"><span class="old-price">₹38,000</span><span class="disc-badge">30% OFF</span></div>
+          <div class="new-price">₹26,600 <small>/ person</small></div>
+          <div class="card-btns"><a href="#contact" class="btn btn-ghost btn-sm">View Details</a><a href="#contact" class="btn btn-primary btn-sm">Book Now</a></div>
+        </div>
+      </article>
+
+      <!-- 12. Rome -->
+      <article class="card">
+        <div class="card-img">
+          <span class="ribbon">20% OFF</span>
+          <a href="#popular" class="wish" aria-label="Add Rome to wishlist">♥</a>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80" alt="The Colosseum in Rome">
+          <span class="pop-badge">🏛️ Ancient Wonders</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><div><h3>Rome</h3><span class="country">📍 Italy</span></div><span class="rating">★ 4.8</span></div>
+          <p class="desc">Walk through the Colosseum, toss a coin in Trevi and feast on fresh pasta.</p>
+          <span class="duration">🗓️ 5 Nights / 6 Days</span>
+          <div class="price-row"><span class="old-price">₹82,000</span><span class="disc-badge">20% OFF</span></div>
+          <div class="new-price">₹65,600 <small>/ person</small></div>
+          <div class="card-btns"><a href="#contact" class="btn btn-ghost btn-sm">View Details</a><a href="#contact" class="btn btn-primary btn-sm">Book Now</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     TRAVEL CATEGORIES
+     ===================================================== -->
+<section class="categories" id="categories">
+  <div class="divider top" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#FAF7FF" d="M0,0 L0,20 C360,70 1080,-30 1440,30 L1440,0 Z"/></svg></div>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">🧭 Travel Categories</span>
+      <h2>Pick Your Travel Vibe</h2>
+      <p>Whether you crave waves, peaks, lights or culture — there's a perfect trip for you.</p>
+    </div>
+    <div class="cat-grid">
+      <article class="cat-card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Tropical beach">
+        <div class="cat-overlay"><h3>🏖️ Beach Vacations</h3><p>Sun, sand and turquoise waters for ultimate relaxation.</p></div>
+      </article>
+      <article class="cat-card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Mountain peaks">
+        <div class="cat-overlay"><h3>🏔️ Mountain Adventures</h3><p>Trek, ski and breathe in crisp, scenic mountain air.</p></div>
+      </article>
+      <article class="cat-card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=800&q=80" alt="City skyline">
+        <div class="cat-overlay"><h3>🏙️ City Exploration</h3><p>Skylines, street food, shopping and vibrant nightlife.</p></div>
+      </article>
+      <article class="cat-card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=800&q=80" alt="Romantic couple at sunset">
+        <div class="cat-overlay"><h3>💕 Romantic Getaways</h3><p>Dreamy escapes designed for couples and honeymooners.</p></div>
+      </article>
+      <article class="cat-card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80" alt="Camping tent under the stars">
+        <div class="cat-overlay"><h3>🏕️ Nature &amp; Camping</h3><p>Campfires, starry skies and peaceful forest trails.</p></div>
+      </article>
+      <article class="cat-card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80" alt="Historic temple architecture">
+        <div class="cat-overlay"><h3>🛕 Cultural Experiences</h3><p>Heritage, festivals, traditions and timeless architecture.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     SPECIAL OFFERS
+     ===================================================== -->
+<section id="offers">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">🎁 Special Offers</span>
+      <h2>Deals That Make You Smile</h2>
+      <p>Limited-time promotions on our most loved travel packages.</p>
+    </div>
+    <div class="offers-grid">
+      <article class="offer big o1">
+        <span class="emoji" aria-hidden="true">☀️</span>
+        <span class="o-badge">UP TO 50% OFF</span>
+        <h3>Summer Vacation Sale</h3>
+        <p>Beat the heat with sunny beach escapes and cool hill-station holidays.</p>
+        <a href="#contact" class="btn btn-sm">Grab the Deal →</a>
+      </article>
+      <article class="offer big o2">
+        <span class="emoji" aria-hidden="true">💍</span>
+        <span class="o-badge">30% OFF</span>
+        <h3>Honeymoon Special Packages</h3>
+        <p>Candlelit dinners, private villas and romantic memories for two.</p>
+        <a href="#contact" class="btn btn-sm">Plan Honeymoon →</a>
+      </article>
+      <article class="offer o3">
+        <span class="emoji" aria-hidden="true">🎒</span>
+        <span class="o-badge">20% OFF</span>
+        <h3>Weekend Getaway Deals</h3>
+        <p>Quick 2-night escapes to recharge your soul.</p>
+        <a href="#contact" class="btn btn-sm">View Deals →</a>
+      </article>
+      <article class="offer o4">
+        <span class="emoji" aria-hidden="true">🌏</span>
+        <span class="o-badge">40% OFF</span>
+        <h3>International Travel Deals</h3>
+        <p>Fly abroad for less with bundled flights and stays.</p>
+        <a href="#contact" class="btn btn-sm">Explore →</a>
+      </article>
+      <article class="offer o5">
+        <span class="emoji" aria-hidden="true">👨‍👩‍👧‍👦</span>
+        <span class="o-badge">UP TO 50% OFF</span>
+        <h3>Family Vacation Packages</h3>
+        <p>Fun-filled trips for every age, with kids stay free.</p>
+        <a href="#contact" class="btn btn-sm">Book Family Trip →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     WHY CHOOSE US
+     ===================================================== -->
+<section class="why">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">💜 Why DreamScape</span>
+      <h2>Why Choose Us?</h2>
+      <p>We take care of every little detail so you can focus on making memories.</p>
+    </div>
+    <div class="why-grid">
+      <article class="why-card"><div class="why-icon">💰</div><h3>Best Price Guarantee</h3><p>Find a lower price elsewhere? We'll match it — no questions asked.</p></article>
+      <article class="why-card"><div class="why-icon">✈️</div><h3>Handpicked Destinations</h3><p>Every place is carefully curated by our travel experts for quality and charm.</p></article>
+      <article class="why-card"><div class="why-icon">🏨</div><h3>Comfortable Accommodation</h3><p>Cosy, clean and verified stays — from boutique hotels to luxury resorts.</p></article>
+      <article class="why-card"><div class="why-icon">🛡️</div><h3>Safe Travel Experiences</h3><p>Trusted partners, verified guides and complete travel safety support.</p></article>
+      <article class="why-card"><div class="why-icon">💬</div><h3>24/7 Customer Support</h3><p>Our friendly team is always a message away, day or night.</p></article>
+      <article class="why-card"><div class="why-icon">❤️</div><h3>Personalized Experiences</h3><p>Itineraries tailored to your style, interests and budget.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     CUSTOMER REVIEWS
+     ===================================================== -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">💌 Testimonials</span>
+      <h2>Happy Travelers, Happy Hearts</h2>
+      <p>Real stories from people who turned their dream trips into reality.</p>
+    </div>
+    <div class="review-grid">
+      <article class="review">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>Our Bali trip was magical! Everything was perfectly planned and the price was unbeatable. Can't wait to book again.</p>
+        <div class="reviewer"><img loading="lazy" src="https://i.pravatar.cc/120?img=47" alt="Priya Sharma"><div><h4>Priya Sharma</h4><small>📍 Visited Bali</small></div></div>
+      </article>
+      <article class="review">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>The Maldives honeymoon package was a dream. Gorgeous villa, smooth transfers and super helpful support team.</p>
+        <div class="reviewer"><img loading="lazy" src="https://i.pravatar.cc/120?img=12" alt="Rohan Mehta"><div><h4>Rohan Mehta</h4><small>📍 Visited Maldives</small></div></div>
+      </article>
+      <article class="review">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>Kashmir in winter felt like a fairytale. DreamScape handled everything — hotels, shikara rides and sightseeing!</p>
+        <div class="reviewer"><img loading="lazy" src="https://i.pravatar.cc/120?img=32" alt="Ananya Iyer"><div><h4>Ananya Iyer</h4><small>📍 Visited Kashmir</small></div></div>
+      </article>
+      <article class="review">
+        <div class="stars" aria-label="4.5 out of 5 stars">★★★★☆</div>
+        <p>Paris with my family was unforgettable. The itinerary was smart, relaxed and great value for money.</p>
+        <div class="reviewer"><img loading="lazy" src="https://i.pravatar.cc/120?img=15" alt="Arjun Nair"><div><h4>Arjun Nair</h4><small>📍 Visited Paris</small></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     GALLERY
+     ===================================================== -->
+<section class="gallery" id="gallery">
+  <div class="divider top" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#FAF7FF" d="M0,0 L0,30 C480,-20 960,80 1440,20 L1440,0 Z"/></svg></div>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">📸 Gallery</span>
+      <h2>Travel Inspiration Gallery</h2>
+      <p>A little wanderlust for your day — scroll, dream and plan.</p>
+    </div>
+    <div class="gal-grid">
+      <figure class="gal-item wide tall"><img loading="lazy" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" alt="Beach with palm trees"><figcaption>🏖️ Beaches</figcaption></figure>
+      <figure class="gal-item"><img loading="lazy" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Mountain landscape"><figcaption>🏔️ Mountains</figcaption></figure>
+      <figure class="gal-item"><img loading="lazy" src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=600&q=80" alt="Beautiful architecture"><figcaption>🕌 Architecture</figcaption></figure>
+      <figure class="gal-item wide"><img loading="lazy" src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1000&q=80" alt="Romantic sunset"><figcaption>💕 Romantic Escapes</figcaption></figure>
+      <figure class="gal-item"><img loading="lazy" src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=600&q=80" alt="Adventure activity"><figcaption>🪂 Adventure</figcaption></figure>
+      <figure class="gal-item"><img loading="lazy" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=600&q=80" alt="Scenic landscape"><figcaption>🌄 Scenic Views</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     NEWSLETTER (visual only)
+     ===================================================== -->
+<section class="newsletter">
+  <div class="container">
+    <div class="news-box">
+      <h2>Get Travel Inspiration in Your Inbox 💌</h2>
+      <p>Subscribe to discover exclusive travel deals, hidden destinations, and exciting vacation offers.</p>
+      <form class="news-form" onsubmit="return false">
+        <label for="news-email" class="sr-only">Email address</label>
+        <input id="news-email" type="email" placeholder="Enter your email address">
+        <button type="button" class="btn btn-primary">Subscribe ✨</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     ABOUT US
+     ===================================================== -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-imgs">
+      <img class="main" loading="lazy" src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=900&q=80" alt="Traveler exploring the world">
+      <img class="small" loading="lazy" src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80" alt="Scenic lake destination">
+      <div class="exp-badge"><strong>10+</strong><span>Years of Dreaming</span></div>
+    </div>
+    <div class="about-text">
+      <span class="eyebrow">🌷 About Us</span>
+      <h2>We Turn Travel Dreams into Reality</h2>
+      <p>DreamScape helps travelers discover beautiful destinations and affordable travel packages. We believe everyone deserves unforgettable adventures, and we work hard to bring the world closer to you — without stretching your budget.</p>
+      <p>From cosy mountain retreats to tropical island escapes, our team curates every experience with care, so you can simply pack, fly and enjoy.</p>
+      <ul class="about-list">
+        <li>🌟 Curated Experiences</li>
+        <li>💸 Budget-Friendly Plans</li>
+        <li>🤝 Trusted Local Partners</li>
+        <li>🎀 Friendly Support</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary">Plan My Trip ✈️</a>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     CONTACT
+     ===================================================== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">📮 Contact</span>
+      <h2>Let's Plan Your Dream Trip</h2>
+      <p>Have a question or ready to book? Drop us a message and we'll reply soon.</p>
+    </div>
+    <div class="contact-grid">
+      <aside class="contact-info">
+        <h3>Get in Touch 💜</h3>
+        <p>We'd love to hear from you. Reach out through any of the channels below.</p>
+        <div class="info-item"><span class="ic">📧</span><div><strong>Email</strong><span>hello@dreamscape.example</span></div></div>
+        <div class="info-item"><span class="ic">📞</span><div><strong>Phone</strong><span>+91 98765 43210</span></div></div>
+        <div class="info-item"><span class="ic">📍</span><div><strong>Location</strong><span>DreamScape Tower, Pune, Maharashtra, India</span></div></div>
+        <div class="socials" aria-label="Social media links">
+          <a href="#contact" aria-label="Facebook">f</a>
+          <a href="#contact" aria-label="Instagram">ig</a>
+          <a href="#contact" aria-label="Twitter">X</a>
+          <a href="#contact" aria-label="YouTube">▶</a>
+        </div>
+      </aside>
+
+      <form class="contact-form" onsubmit="return false" aria-label="Contact form (visual only)">
+        <div class="field"><label for="c-name">Your Name</label><input id="c-name" type="text" placeholder="Jane Doe"></div>
+        <div class="field"><label for="c-email">Email Address</label><input id="c-email" type="email" placeholder="jane@email.com"></div>
+        <div class="field full"><label for="c-sub">Subject</label><input id="c-sub" type="text" placeholder="Trip enquiry"></div>
+        <div class="field full"><label for="c-msg">Message</label><textarea id="c-msg" placeholder="Tell us about your dream destination…"></textarea></div>
+        <button type="button" class="btn btn-primary full">Send Message 💌</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo-icon" aria-hidden="true">✈️</span><span>Dream<span class="accent">Scape</span></span></a>
+        <p class="brand">Explore the world with DreamScape — beautiful destinations, delightful deals and memories that last forever.</p>
+        <div class="socials" aria-label="Social media links">
+          <a href="#top" aria-label="Facebook">f</a>
+          <a href="#top" aria-label="Instagram">ig</a>
+          <a href="#top" aria-label="Twitter">X</a>
+          <a href="#top" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#offers">Special Offers</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Popular Destinations</h4>
+        <ul>
+          <li><a href="#popular">Bali, Indonesia</a></li>
+          <li><a href="#popular">Paris, France</a></li>
+          <li><a href="#popular">Maldives</a></li>
+          <li><a href="#popular">Kashmir, India</a></li>
+          <li><a href="#popular">Tokyo, Japan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customer Support</h4>
+        <ul>
+          <li><a href="#contact">Help Center</a></li>
+          <li><a href="#contact">Booking Support</a></li>
+          <li><a href="#contact">Cancellation Policy</a></li>
+          <li><a href="#contact">Travel Insurance</a></li>
+          <li><a href="#contact">FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 DreamScape – Explore the World. All rights reserved.</span>
+      <nav aria-label="Legal"><a href="#top">Privacy Policy</a><a href="#top">Terms &amp; Conditions</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating back-to-top button (anchor link, no JS) -->
+<a href="#top" class="to-top" aria-label="Back to top">↑</a>
+
+</body>
+</html>
